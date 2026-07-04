@@ -1,0 +1,76 @@
+<mvc:View
+  controllerName="ai.procurement.copilot.controller.PurchaseRequestCreate"
+  xmlns:mvc="sap.ui.core.mvc"
+  xmlns="sap.m"
+  xmlns:f="sap.ui.layout.form"
+  displayBlock="true">
+  <Page title="{i18n>createPurchaseRequest}" showNavButton="true" navButtonPress="onNavBack">
+    <content>
+      <f:SimpleForm id="createForm" editable="true" layout="ResponsiveGridLayout" class="sapUiContentPadding"
+        labelSpanL="3" labelSpanM="3" labelSpanS="12">
+        <Label text="{i18n>employee}" required="true"/>
+        <Input id="employeeInput" value="{draft>/employee}" placeholder="Full name"/>
+
+        <Label text="{i18n>department}" required="true"/>
+        <Select id="departmentSelect" selectedKey="{draft>/department}">
+          <items>
+            <core:Item key="Engineering" text="Engineering" xmlns:core="sap.ui.core"/>
+            <core:Item key="Marketing" text="Marketing" xmlns:core="sap.ui.core"/>
+            <core:Item key="Operations" text="Operations" xmlns:core="sap.ui.core"/>
+            <core:Item key="Facilities" text="Facilities" xmlns:core="sap.ui.core"/>
+            <core:Item key="IT" text="IT" xmlns:core="sap.ui.core"/>
+          </items>
+        </Select>
+
+        <Label text="{i18n>category}" required="true"/>
+        <Select id="categorySelect" selectedKey="{draft>/category}" change="onCategoryChange">
+          <items>
+            <core:Item key="Electronics" text="Electronics" xmlns:core="sap.ui.core"/>
+            <core:Item key="Machinery" text="Machinery" xmlns:core="sap.ui.core"/>
+            <core:Item key="Office Supplies" text="Office Supplies" xmlns:core="sap.ui.core"/>
+            <core:Item key="Facility Management" text="Facility Management" xmlns:core="sap.ui.core"/>
+            <core:Item key="Raw Materials" text="Raw Materials" xmlns:core="sap.ui.core"/>
+          </items>
+        </Select>
+
+        <Label text="{i18n>vendor}" required="true"/>
+        <HBox>
+          <Select id="vendorSelect" selectedKey="{draft>/vendorId}" width="70%" change="onVendorChange"
+            items="{vendors>/vendors}">
+            <core:Item xmlns:core="sap.ui.core" key="{vendors>vendorId}" text="{vendors>name}"/>
+          </Select>
+          <Button icon="sap-icon://ai" tooltip="AI Recommend Vendor" press="onRecommendVendor" class="sapUiTinyMarginBegin"/>
+        </HBox>
+
+        <Label text="{i18n>amount}" required="true"/>
+        <Input id="amountInput" value="{draft>/amount}" type="Number" placeholder="0.00"/>
+
+        <Label text="{i18n>deliveryDate}" required="true"/>
+        <DatePicker id="deliveryDatePicker" value="{draft>/deliveryDate}" valueFormat="yyyy-MM-dd" displayFormat="medium"/>
+
+        <Label text="{i18n>priority}"/>
+        <Select id="prioritySelect" selectedKey="{draft>/priority}">
+          <items>
+            <core:Item key="High" text="High" xmlns:core="sap.ui.core"/>
+            <core:Item key="Medium" text="Medium" xmlns:core="sap.ui.core"/>
+            <core:Item key="Low" text="Low" xmlns:core="sap.ui.core"/>
+          </items>
+        </Select>
+
+        <Label text="{i18n>description}"/>
+        <TextArea id="descriptionArea" value="{draft>/description}" rows="3" width="100%"/>
+      </f:SimpleForm>
+
+      <MessageStrip id="aiRecommendationStrip" visible="false" type="Information" showIcon="true"
+        class="sapUiSmallMarginBeginEnd sapUiSmallMarginBottom"/>
+    </content>
+    <footer>
+      <Bar>
+        <contentRight>
+          <Button text="{i18n>cancel}" press="onNavBack"/>
+          <Button text="{i18n>save}" type="Emphasized" press="onSave"/>
+        </contentRight>
+      </Bar>
+    </footer>
+  </Page>
+</mvc:View>

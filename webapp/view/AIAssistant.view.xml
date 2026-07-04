@@ -1,0 +1,36 @@
+<mvc:View
+  controllerName="ai.procurement.copilot.controller.AIAssistant"
+  xmlns:mvc="sap.ui.core.mvc"
+  xmlns="sap.m"
+  displayBlock="true">
+  <Page title="{i18n>aiAssistantTitle}" showNavButton="false">
+    <content>
+      <VBox height="100%" class="sapUiContentPadding">
+        <ScrollContainer id="chatScroll" height="60vh" vertical="true" class="sapUiSmallMarginBottom">
+          <List id="chatList" items="{chat>/messages}" showSeparators="None">
+            <CustomListItem>
+              <HBox justifyContent="{= ${chat>role} === 'user' ? 'End' : 'Start' }" width="100%">
+                <VBox class="{= ${chat>role} === 'user' ? 'chatBubbleUser' : 'chatBubbleAI' }" maxWidth="70%">
+                  <Text text="{chat>text}" wrapping="true"/>
+                </VBox>
+              </HBox>
+            </CustomListItem>
+          </List>
+        </ScrollContainer>
+
+        <HBox class="sapUiSmallMarginTop">
+          <Input id="chatInput" placeholder="{i18n>askAssistant}" width="100%" submit="onSend" liveChange="onLiveChange"/>
+          <Button text="{i18n>send}" type="Emphasized" press="onSend" class="sapUiTinyMarginBegin"/>
+        </HBox>
+
+        <HBox class="sapUiSmallMarginTop" wrap="Wrap">
+          <Button text="Cheapest vendor?" press="onSuggestionPress" class="sapUiTinyMargin"/>
+          <Button text="Shortest delivery time?" press="onSuggestionPress" class="sapUiTinyMargin"/>
+          <Button text="Show high-risk suppliers" press="onSuggestionPress" class="sapUiTinyMargin"/>
+          <Button text="What should I approve first?" press="onSuggestionPress" class="sapUiTinyMargin"/>
+          <Button text="Any duplicate invoices?" press="onSuggestionPress" class="sapUiTinyMargin"/>
+        </HBox>
+      </VBox>
+    </content>
+  </Page>
+</mvc:View>

@@ -1,0 +1,38 @@
+<mvc:View
+  controllerName="ai.procurement.copilot.controller.PurchaseRequestList"
+  xmlns:mvc="sap.ui.core.mvc"
+  xmlns="sap.m"
+  displayBlock="true">
+  <Page title="{i18n>purchaseRequestListTitle}" showNavButton="false">
+    <headerContent>
+      <Button text="{i18n>createPurchaseRequest}" type="Emphasized" icon="sap-icon://add" press="onCreatePress"/>
+    </headerContent>
+    <content>
+      <Table id="requestTable" items="{purchaseRequests>/purchaseRequests}" growing="true" growingThreshold="20"
+        noDataText="No purchase requests found.">
+        <columns>
+          <Column><Text text="{i18n>requestId}"/></Column>
+          <Column><Text text="{i18n>employee}"/></Column>
+          <Column><Text text="{i18n>department}"/></Column>
+          <Column><Text text="{i18n>vendor}"/></Column>
+          <Column hAlign="End"><Text text="{i18n>amount}"/></Column>
+          <Column><Text text="{i18n>priority}"/></Column>
+          <Column><Text text="{i18n>status}"/></Column>
+        </columns>
+        <items>
+          <ColumnListItem type="Navigation" press="onRequestPress">
+            <cells>
+              <Text text="{purchaseRequests>requestId}"/>
+              <Text text="{purchaseRequests>employee}"/>
+              <Text text="{purchaseRequests>department}"/>
+              <Text text="{purchaseRequests>vendorName}"/>
+              <ObjectNumber number="{purchaseRequests>amount}" unit="{purchaseRequests>currency}"/>
+              <ObjectStatus text="{purchaseRequests>priority}" state="{path: 'purchaseRequests>priority', formatter: '.formatter.priorityState'}"/>
+              <ObjectStatus text="{purchaseRequests>status}" state="{path: 'purchaseRequests>status', formatter: '.formatter.statusState'}"/>
+            </cells>
+          </ColumnListItem>
+        </items>
+      </Table>
+    </content>
+  </Page>
+</mvc:View>

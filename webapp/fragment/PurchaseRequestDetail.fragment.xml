@@ -1,0 +1,41 @@
+<core:FragmentDefinition
+  xmlns="sap.m"
+  xmlns:core="sap.ui.core">
+  <Dialog id="purchaseRequestDetailDialog" title="Purchase Request Details" contentWidth="32rem">
+    <content>
+      <VBox class="sapUiSmallMargin">
+        <ObjectHeader
+          title="{detail>requestId}"
+          number="{detail>amount}"
+          numberUnit="{detail>currency}">
+          <statuses>
+            <ObjectStatus text="{detail>status}" state="{path: 'detail>status', formatter: '.formatter.statusState'}"/>
+          </statuses>
+        </ObjectHeader>
+        <SimpleForm layout="ResponsiveGridLayout" class="sapUiSmallMarginTop">
+          <Label text="Employee"/>
+          <Text text="{detail>employee}"/>
+          <Label text="Department"/>
+          <Text text="{detail>department}"/>
+          <Label text="Vendor"/>
+          <Text text="{detail>vendorName}"/>
+          <Label text="Category"/>
+          <Text text="{detail>category}"/>
+          <Label text="Delivery Date"/>
+          <Text text="{detail>deliveryDate}"/>
+          <Label text="Priority"/>
+          <ObjectStatus text="{detail>priority}" state="{path: 'detail>priority', formatter: '.formatter.priorityState'}"/>
+          <Label text="Workflow Stage"/>
+          <Text text="{detail>workflowStage}"/>
+          <Label text="Description"/>
+          <Text text="{detail>description}"/>
+        </SimpleForm>
+      </VBox>
+    </content>
+    <buttons>
+      <Button text="Approve" type="Accept" icon="sap-icon://accept" press="onApprove"/>
+      <Button text="Reject" type="Reject" icon="sap-icon://decline" press="onReject"/>
+      <Button text="Close" press="onDialogClose"/>
+    </buttons>
+  </Dialog>
+</core:FragmentDefinition>

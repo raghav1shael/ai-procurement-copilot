@@ -1,0 +1,82 @@
+{
+  "invoices": [
+    {
+      "invoiceId": "INV-88001",
+      "vendorId": "V001",
+      "vendorName": "Nordic Components AB",
+      "invoiceNumber": "NCA-2026-3391",
+      "amount": 18500,
+      "currency": "USD",
+      "invoiceDate": "2026-06-30",
+      "dueDate": "2026-07-30",
+      "gstIncluded": true,
+      "relatedRequestId": "PR-2026-0041",
+      "lineItems": 6
+    },
+    {
+      "invoiceId": "INV-88002",
+      "vendorId": "V004",
+      "vendorName": "Sunrise Office Solutions",
+      "invoiceNumber": "SOS-9981",
+      "amount": 2400,
+      "currency": "USD",
+      "invoiceDate": "2026-06-21",
+      "dueDate": "2026-07-21",
+      "gstIncluded": true,
+      "relatedRequestId": "PR-2026-0042",
+      "lineItems": 4
+    },
+    {
+      "invoiceId": "INV-88003",
+      "vendorId": "V006",
+      "vendorName": "Everclean Facility Services",
+      "invoiceNumber": "ECL-4471",
+      "amount": 6200,
+      "currency": "USD",
+      "invoiceDate": "2026-06-16",
+      "dueDate": "2026-07-16",
+      "gstIncluded": true,
+      "relatedRequestId": "PR-2026-0044",
+      "lineItems": 1
+    },
+    {
+      "invoiceId": "INV-88004",
+      "vendorId": "V006",
+      "vendorName": "Everclean Facility Services",
+      "invoiceNumber": "ECL-4471",
+      "amount": 6200,
+      "currency": "USD",
+      "invoiceDate": "2026-06-16",
+      "dueDate": "2026-07-16",
+      "gstIncluded": true,
+      "relatedRequestId": "PR-2026-0044",
+      "lineItems": 1
+    },
+    {
+      "invoiceId": "INV-88005",
+      "vendorId": "V007",
+      "vendorName": "Redstone Chemicals Co",
+      "invoiceNumber": "RSC-0012",
+      "amount": 45000,
+      "currency": "USD",
+      "invoiceDate": "2026-07-03",
+      "dueDate": "2026-07-10",
+      "gstIncluded": false,
+      "relatedRequestId": "PR-2026-0047",
+      "lineItems": 1
+    },
+    {
+      "invoiceId": "INV-88006",
+      "vendorId": "V005",
+      "vendorName": "Metro Fasteners Inc",
+      "invoiceNumber": "MF-7734",
+      "amount": 62000,
+      "currency": "USD",
+      "invoiceDate": "2026-06-26",
+      "dueDate": "2026-07-26",
+      "gstIncluded": true,
+      "relatedRequestId": "PR-2026-0045",
+      "lineItems": 3
+    }
+  ]
+}

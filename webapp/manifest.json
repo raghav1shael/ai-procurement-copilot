@@ -1,0 +1,120 @@
+{
+  "_version": "1.65.0",
+  "sap.app": {
+    "id": "ai.procurement.copilot",
+    "type": "application",
+    "i18n": "i18n/i18n.properties",
+    "applicationVersion": { "version": "1.0.0" },
+    "title": "{{appTitle}}",
+    "description": "{{appDescription}}",
+    "tags": { "keywords": ["procurement", "AI", "vendor management", "SAP Fiori"] },
+    "sourceTemplate": { "id": "ui5template.basicSAPUI5ApplicationProject", "version": "1.40.12" }
+  },
+  "sap.ui": {
+    "technology": "UI5",
+    "icons": {
+      "icon": "sap-icon://cart-approval",
+      "favIcon": "",
+      "phone": "",
+      "phone@2": "",
+      "tablet": "",
+      "tablet@2": ""
+    },
+    "deviceTypes": { "desktop": true, "tablet": true, "phone": true },
+    "fullWidth": true
+  },
+  "sap.ui5": {
+    "flexEnabled": true,
+    "rootView": {
+      "viewName": "ai.procurement.copilot.view.App",
+      "type": "XML",
+      "async": true,
+      "id": "app"
+    },
+    "dependencies": {
+      "minUI5Version": "1.120.0",
+      "libs": {
+        "sap.m": {},
+        "sap.ui.core": {},
+        "sap.f": {},
+        "sap.tnt": {},
+        "sap.suite.ui.microchart": {},
+        "sap.viz": {},
+        "sap.ui.layout": {}
+      }
+    },
+    "contentDensities": { "compact": true, "cozy": true },
+    "models": {
+      "i18n": {
+        "type": "sap.ui.model.resource.ResourceModel",
+        "settings": { "bundleName": "ai.procurement.copilot.i18n.i18n" }
+      }
+    },
+    "resources": {
+      "css": [{ "uri": "css/style.css" }]
+    },
+    "routing": {
+      "config": {
+        "routerClass": "sap.m.routing.Router",
+        "viewType": "XML",
+        "viewPath": "ai.procurement.copilot.view",
+        "controlId": "app",
+        "controlAggregation": "pages",
+        "transition": "slide",
+        "async": true
+      },
+      "routes": [
+        {
+          "pattern": "",
+          "name": "dashboard",
+          "target": "dashboard"
+        },
+        {
+          "pattern": "purchase-requests",
+          "name": "purchaseRequestList",
+          "target": "purchaseRequestList"
+        },
+        {
+          "pattern": "purchase-requests/create",
+          "name": "purchaseRequestCreate",
+          "target": "purchaseRequestCreate"
+        },
+        {
+          "pattern": "vendors",
+          "name": "vendorList",
+          "target": "vendorList"
+        },
+        {
+          "pattern": "vendors/{vendorId}",
+          "name": "vendorDetail",
+          "target": "vendorDetail"
+        },
+        {
+          "pattern": "quotations",
+          "name": "quotationComparison",
+          "target": "quotationComparison"
+        },
+        {
+          "pattern": "assistant",
+          "name": "aiAssistant",
+          "target": "aiAssistant"
+        },
+        {
+          "pattern": "analytics",
+          "name": "analytics",
+          "target": "analytics"
+        }
+      ],
+      "targets": {
+        "dashboard": { "viewName": "Dashboard", "viewId": "dashboard" },
+        "purchaseRequestList": { "viewName": "PurchaseRequestList", "viewId": "purchaseRequestList" },
+        "purchaseRequestCreate": { "viewName": "PurchaseRequestCreate", "viewId": "purchaseRequestCreate" },
+        "vendorList": { "viewName": "VendorList", "viewId": "vendorList" },
+        "vendorDetail": { "viewName": "VendorDetail", "viewId": "vendorDetail" },
+        "quotationComparison": { "viewName": "QuotationComparison", "viewId": "quotationComparison" },
+        "aiAssistant": { "viewName": "AIAssistant", "viewId": "aiAssistant" },
+        "analytics": { "viewName": "Analytics", "viewId": "analytics" }
+      }
+    }
+  }
+}

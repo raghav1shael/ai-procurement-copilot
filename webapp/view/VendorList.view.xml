@@ -1,0 +1,36 @@
+<mvc:View
+  controllerName="ai.procurement.copilot.controller.VendorList"
+  xmlns:mvc="sap.ui.core.mvc"
+  xmlns="sap.m"
+  displayBlock="true">
+  <Page title="{i18n>vendorListTitle}" showNavButton="false">
+    <headerContent>
+      <Button text="{i18n>recommendVendor}" icon="sap-icon://ai" type="Emphasized" press="onRecommendPress"/>
+    </headerContent>
+    <content>
+      <Table id="vendorTable" items="{vendors>/vendors}" growing="true" noDataText="No vendors found.">
+        <columns>
+          <Column><Text text="Vendor"/></Column>
+          <Column><Text text="Category"/></Column>
+          <Column><Text text="Country"/></Column>
+          <Column hAlign="Center"><Text text="{i18n>rating}"/></Column>
+          <Column hAlign="Center"><Text text="{i18n>riskLevel}"/></Column>
+          <Column hAlign="Center"><Text text="Status"/></Column>
+        </columns>
+        <items>
+          <ColumnListItem type="Navigation" press="onVendorPress">
+            <cells>
+              <Text text="{vendors>name}"/>
+              <Text text="{vendors>category}"/>
+              <Text text="{vendors>country}"/>
+              <RatingIndicator value="{vendors>rating}" maxValue="5" enabled="false" iconSize="1rem"/>
+              <ObjectStatus text="{vendors>riskLevel}" state="{path: 'vendors>riskLevel', formatter: '.formatter.riskState'}"/>
+              <ObjectStatus text="{path: 'vendors>blacklisted', formatter: '.formatter.blacklistedText'}"
+                state="{path: 'vendors>blacklisted', formatter: '.formatter.blacklistedState'}"/>
+            </cells>
+          </ColumnListItem>
+        </items>
+      </Table>
+    </content>
+  </Page>
+</mvc:View>

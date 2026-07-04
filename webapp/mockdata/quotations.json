@@ -1,0 +1,56 @@
+{
+  "quotations": [
+    {
+      "quotationId": "Q-1001",
+      "requestId": "PR-2026-0043",
+      "vendorId": "V003",
+      "vendorName": "Rhineland Industrial GmbH",
+      "price": 94000,
+      "currency": "USD",
+      "deliveryDays": 6,
+      "warrantyMonths": 24,
+      "paymentTerms": "Net 30",
+      "rawText": "Quotation for CNC machine spare parts and calibration kit. Total price EUR 86,480 (approx USD 94,000). Delivery within 6 business days from order confirmation. Warranty: 24 months parts and labor. Payment terms: Net 30 days. Includes on-site calibration by certified technician.",
+      "uploadedDate": "2026-07-01"
+    },
+    {
+      "quotationId": "Q-1002",
+      "requestId": "PR-2026-0043",
+      "vendorId": "V005",
+      "vendorName": "Metro Fasteners Inc",
+      "price": 79000,
+      "currency": "USD",
+      "deliveryDays": 16,
+      "warrantyMonths": 6,
+      "paymentTerms": "Net 15",
+      "rawText": "Quote for CNC spare parts bundle. Price: $79,000 USD. Estimated delivery 14-18 business days. Warranty limited to 6 months on parts only, labor not included. Payment due Net 15. Calibration kit sold separately, add $3,200.",
+      "uploadedDate": "2026-07-02"
+    },
+    {
+      "quotationId": "Q-1003",
+      "requestId": "PR-2026-0046",
+      "vendorId": "V008",
+      "vendorName": "Kyoto Precision Parts",
+      "price": 12800,
+      "currency": "USD",
+      "deliveryDays": 8,
+      "warrantyMonths": 36,
+      "paymentTerms": "Net 45",
+      "rawText": "High-precision display panel quotation. Unit price reflects bulk order of 40 panels, total USD 12,800. Lead time 7-8 business days. Full 36 month manufacturer warranty included. Payment terms Net 45 for existing accounts.",
+      "uploadedDate": "2026-07-02"
+    },
+    {
+      "quotationId": "Q-1004",
+      "requestId": "PR-2026-0046",
+      "vendorId": "V002",
+      "vendorName": "Pacific Rim Supplies Ltd",
+      "price": 10200,
+      "currency": "USD",
+      "deliveryDays": 14,
+      "warrantyMonths": 12,
+      "paymentTerms": "Net 30",
+      "rawText": "Display panel offer, 40 units, total price USD 10,200. Delivery time approximately 2 weeks. Standard 12 month warranty. Net 30 payment terms. Note: panels sourced from secondary supplier, quality inspection recommended on receipt.",
+      "uploadedDate": "2026-07-03"
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+.chatBubbleUser {
+  background-color: var(--sapButton_Emphasized_Background, #0854a0);
+  color: var(--sapButton_Emphasized_TextColor, #ffffff);
+  border-radius: 0.75rem 0.75rem 0.125rem 0.75rem;
+  padding: 0.5rem 0.75rem;
+  margin: 0.25rem 0;
+}
+
+.chatBubbleAI {
+  background-color: var(--sapList_Background, #f5f6f7);
+  color: var(--sapTextColor, #32363a);
+  border: 1px solid var(--sapList_BorderColor, #e5e5e5);
+  border-radius: 0.75rem 0.75rem 0.75rem 0.125rem;
+  padding: 0.5rem 0.75rem;
+  margin: 0.25rem 0;
+}

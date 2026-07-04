@@ -1,0 +1,41 @@
+<mvc:View
+  controllerName="ai.procurement.copilot.controller.QuotationComparison"
+  xmlns:mvc="sap.ui.core.mvc"
+  xmlns="sap.m"
+  displayBlock="true">
+  <Page title="{i18n>quotationComparisonTitle}" showNavButton="false" class="sapUiContentPadding">
+    <content>
+      <Select id="requestSelect" width="24rem" items="{requestsWithQuotes>/}" change="onRequestChange" class="sapUiSmallMarginBottom">
+        <core:Item xmlns:core="sap.ui.core" key="{requestsWithQuotes>requestId}" text="{requestsWithQuotes>requestId} — {requestsWithQuotes>description}"/>
+      </Select>
+
+      <MessageStrip id="aiSummaryStrip" visible="{comparison>/hasResult}" type="Success" showIcon="true"
+        text="{comparison>/summary}" class="sapUiSmallMarginBottom"/>
+
+      <Table id="quotationTable" items="{comparison>/comparison}" noDataText="Select a purchase request above to compare its quotations.">
+        <columns>
+          <Column><Text text="Vendor"/></Column>
+          <Column hAlign="End"><Text text="Price"/></Column>
+          <Column hAlign="Center"><Text text="Delivery (days)"/></Column>
+          <Column hAlign="Center"><Text text="Warranty (months)"/></Column>
+          <Column><Text text="Payment Terms"/></Column>
+          <Column hAlign="Center"><Text text="AI Score"/></Column>
+        </columns>
+        <items>
+          <ColumnListItem>
+            <cells>
+              <ObjectIdentifier title="{comparison>vendorName}"
+                text="{= ${comparison>quotationId} === ${comparison>/recommendedQuotationId} ? '★ AI Recommended' : ''}"/>
+              <ObjectNumber number="{comparison>price}" unit="USD"/>
+              <Text text="{comparison>deliveryDays}"/>
+              <Text text="{comparison>warrantyMonths}"/>
+              <Text text="{comparison>paymentTerms}"/>
+              <ObjectStatus text="{comparison>overallScore}"
+                state="{= ${comparison>overallScore} >= 75 ? 'Success' : (${comparison>overallScore} >= 50 ? 'Warning' : 'Error') }"/>
+            </cells>
+          </ColumnListItem>
+        </items>
+      </Table>
+    </content>
+  </Page>
+</mvc:View>

@@ -1,0 +1,60 @@
+<mvc:View
+  controllerName="ai.procurement.copilot.controller.VendorDetail"
+  xmlns:mvc="sap.ui.core.mvc"
+  xmlns="sap.m"
+  xmlns:f="sap.ui.layout.form"
+  displayBlock="true">
+  <Page title="{i18n>vendorDetailTitle}" showNavButton="true" navButtonPress="onNavBack">
+    <content>
+      <ObjectHeader
+        title="{vendor>/name}"
+        number="{vendor>/rating}"
+        numberUnit="/ 5 rating"
+        class="sapUiSmallMarginBottom">
+        <statuses>
+          <ObjectStatus text="{vendor>/riskLevel}" state="{path: 'vendor>/riskLevel', formatter: '.formatter.riskState'}"/>
+          <ObjectStatus text="{path: 'vendor>/blacklisted', formatter: '.formatter.blacklistedText'}"
+            state="{path: 'vendor>/blacklisted', formatter: '.formatter.blacklistedState'}"/>
+        </statuses>
+      </ObjectHeader>
+
+      <f:SimpleForm layout="ResponsiveGridLayout" class="sapUiContentPadding" editable="false">
+        <Label text="Category"/>
+        <Text text="{vendor>/category}"/>
+        <Label text="Country"/>
+        <Text text="{vendor>/country}"/>
+        <Label text="Contact"/>
+        <Text text="{vendor>/contactName}"/>
+        <Label text="Email"/>
+        <Text text="{vendor>/email}"/>
+        <Label text="Phone"/>
+        <Text text="{vendor>/phone}"/>
+        <Label text="Years Active"/>
+        <Text text="{vendor>/yearsActive}"/>
+        <Label text="Total Orders"/>
+        <Text text="{vendor>/totalOrders}"/>
+        <Label text="On-Time Delivery"/>
+        <Text text="{path: 'vendor>/onTimeDeliveryRate', formatter: '.formatter.percent'}"/>
+        <Label text="Avg Delivery Days"/>
+        <Text text="{vendor>/avgDeliveryDays}"/>
+        <Label text="Defect Rate"/>
+        <Text text="{path: 'vendor>/defectRate', formatter: '.formatter.percent'}"/>
+        <Label text="Certifications"/>
+        <Text text="{vendor>/certificationsText}"/>
+      </f:SimpleForm>
+
+      <Panel headerText="AI Risk Assessment" class="sapUiResponsiveMargin">
+        <VBox class="sapUiSmallMargin">
+          <ObjectStatus
+            text="{riskAssessment>/riskLevel} RISK — Score {riskAssessment>/riskScore}/100"
+            state="{path: 'riskAssessment>/riskLevel', formatter: '.formatter.riskState'}"
+            icon="sap-icon://ai"
+            class="sapUiSmallMarginBottom"/>
+          <List items="{riskAssessment>/reasons}" noDataText="No risk factors identified — clean profile.">
+            <StandardListItem title="{riskAssessment>text}" icon="sap-icon://alert"/>
+          </List>
+        </VBox>
+      </Panel>
+    </content>
+  </Page>
+</mvc:View>

@@ -1,0 +1,79 @@
+<mvc:View
+  controllerName="ai.procurement.copilot.controller.Analytics"
+  xmlns:mvc="sap.ui.core.mvc"
+  xmlns="sap.m"
+  xmlns:viz="sap.viz.ui5.controls"
+  xmlns:vizdata="sap.viz.ui5.data"
+  xmlns:vizfeeds="sap.viz.ui5.controls.common.feeds"
+  displayBlock="true">
+  <Page title="{i18n>analyticsTitle}" showNavButton="false" class="sapUiContentPadding">
+    <content>
+
+      <HBox wrap="Wrap">
+        <Panel headerText="Spend by Vendor" width="26rem" class="sapUiSmallMargin">
+          <viz:VizFrame id="vendorSpendChart" uiConfig="{applicationSet:'fiori'}" height="18rem" width="100%" vizType="bar">
+            <viz:dataset>
+              <vizdata:FlattenedDataset data="{spendByVendor>/}">
+                <vizdata:dimensions>
+                  <vizdata:DimensionDefinition name="Vendor" value="{vendor}"/>
+                </vizdata:dimensions>
+                <vizdata:measures>
+                  <vizdata:MeasureDefinition name="Spend" value="{spend}"/>
+                </vizdata:measures>
+              </vizdata:FlattenedDataset>
+            </viz:dataset>
+            <viz:feeds>
+              <vizfeeds:FeedItem uid="valueAxis" type="Measure" values="Spend"/>
+              <vizfeeds:FeedItem uid="categoryAxis" type="Dimension" values="Vendor"/>
+            </viz:feeds>
+          </viz:VizFrame>
+        </Panel>
+
+        <Panel headerText="Risk Distribution" width="26rem" class="sapUiSmallMargin">
+          <viz:VizFrame id="riskChart" uiConfig="{applicationSet:'fiori'}" height="18rem" width="100%" vizType="donut">
+            <viz:dataset>
+              <vizdata:FlattenedDataset data="{riskDistribution>/}">
+                <vizdata:dimensions>
+                  <vizdata:DimensionDefinition name="Risk Level" value="{level}"/>
+                </vizdata:dimensions>
+                <vizdata:measures>
+                  <vizdata:MeasureDefinition name="Count" value="{count}"/>
+                </vizdata:measures>
+              </vizdata:FlattenedDataset>
+            </viz:dataset>
+            <viz:feeds>
+              <vizfeeds:FeedItem uid="size" type="Measure" values="Count"/>
+              <vizfeeds:FeedItem uid="color" type="Dimension" values="Risk Level"/>
+            </viz:feeds>
+          </viz:VizFrame>
+        </Panel>
+      </HBox>
+
+      <Panel headerText="AI Risk Analysis — Invoice Fraud &amp; Anomaly Detection" class="sapUiSmallMargin">
+        <Table id="invoiceRiskTable" items="{invoiceRisk>/}" noDataText="No invoices found.">
+          <columns>
+            <Column><Text text="Invoice #"/></Column>
+            <Column><Text text="Vendor"/></Column>
+            <Column hAlign="End"><Text text="Amount"/></Column>
+            <Column hAlign="Center"><Text text="Risk"/></Column>
+            <Column><Text text="Issues Detected"/></Column>
+          </columns>
+          <items>
+            <ColumnListItem>
+              <cells>
+                <Text text="{invoiceRisk>invoiceNumber}"/>
+                <Text text="{invoiceRisk>vendorName}"/>
+                <ObjectNumber number="{invoiceRisk>amount}" unit="{invoiceRisk>currency}"/>
+                <ObjectStatus text="{invoiceRisk>riskLevel}" state="{path: 'invoiceRisk>riskLevel', formatter: '.formatter.riskState'}"/>
+                <VBox>
+                  <Text text="{invoiceRisk>issuesText}" wrapping="true"/>
+                </VBox>
+              </cells>
+            </ColumnListItem>
+          </items>
+        </Table>
+      </Panel>
+
+    </content>
+  </Page>
+</mvc:View>

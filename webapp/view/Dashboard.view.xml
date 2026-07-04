@@ -1,0 +1,92 @@
+<mvc:View
+  controllerName="ai.procurement.copilot.controller.Dashboard"
+  xmlns:mvc="sap.ui.core.mvc"
+  xmlns="sap.m"
+  xmlns:f="sap.f"
+  xmlns:viz="sap.viz.ui5.controls"
+  xmlns:vizdata="sap.viz.ui5.data"
+  xmlns:vizfeeds="sap.viz.ui5.controls.common.feeds"
+  displayBlock="true">
+  <Page title="{i18n>dashboardTitle}" showNavButton="false" class="sapUiContentPadding">
+    <content>
+
+      <f:GridContainer id="kpiGrid" class="sapUiSmallMarginBottom">
+        <f:layout>
+          <f:GridContainerSettings rowSize="5rem" columnSize="12rem" gap="1rem"/>
+        </f:layout>
+        <f:items>
+          <GenericTile header="{i18n>totalRequests}" subheader="All time" press="onNavToRequests">
+            <TileContent>
+              <NumericContent value="{stats>/totalRequests}" icon="sap-icon://cart"/>
+            </TileContent>
+          </GenericTile>
+          <GenericTile header="{i18n>pendingApprovals}" subheader="Awaiting action" press="onNavToRequests">
+            <TileContent>
+              <NumericContent value="{stats>/pendingApprovals}" icon="sap-icon://pending" valueColor="Critical"/>
+            </TileContent>
+          </GenericTile>
+          <GenericTile header="{i18n>approvedRequests}" subheader="This period" press="onNavToRequests">
+            <TileContent>
+              <NumericContent value="{stats>/approvedRequests}" icon="sap-icon://accept" valueColor="Good"/>
+            </TileContent>
+          </GenericTile>
+          <GenericTile header="{i18n>rejectedRequests}" subheader="This period" press="onNavToRequests">
+            <TileContent>
+              <NumericContent value="{stats>/rejectedRequests}" icon="sap-icon://decline" valueColor="Error"/>
+            </TileContent>
+          </GenericTile>
+          <GenericTile header="{i18n>vendorCount}" subheader="Active vendors" press="onNavToVendors">
+            <TileContent>
+              <NumericContent value="{stats>/vendorCount}" icon="sap-icon://supplier"/>
+            </TileContent>
+          </GenericTile>
+          <GenericTile header="{i18n>monthlySpend}" subheader="This period">
+            <TileContent>
+              <NumericContent value="{stats>/monthlySpendDisplay}" scale="$" icon="sap-icon://money-bills"/>
+            </TileContent>
+          </GenericTile>
+        </f:items>
+      </f:GridContainer>
+
+      <f:GridContainer id="mainGrid">
+        <f:layout>
+          <f:GridContainerSettings columnSize="24rem" rowSize="20rem" gap="1rem"/>
+        </f:layout>
+        <f:items>
+
+          <Panel headerText="Spend by Department" class="sapUiResponsiveMargin" width="auto">
+            <viz:VizFrame id="deptChart" uiConfig="{applicationSet:'fiori'}" height="16rem" width="100%" vizType="column">
+              <viz:dataset>
+                <vizdata:FlattenedDataset data="{spendByDept>/}">
+                  <vizdata:dimensions>
+                    <vizdata:DimensionDefinition name="Department" value="{department}"/>
+                  </vizdata:dimensions>
+                  <vizdata:measures>
+                    <vizdata:MeasureDefinition name="Spend" value="{spend}"/>
+                  </vizdata:measures>
+                </vizdata:FlattenedDataset>
+              </viz:dataset>
+              <viz:feeds>
+                <vizfeeds:FeedItem uid="valueAxis" type="Measure" values="Spend"/>
+                <vizfeeds:FeedItem uid="categoryAxis" type="Dimension" values="Department"/>
+              </viz:feeds>
+            </viz:VizFrame>
+          </Panel>
+
+          <Panel headerText="{i18n>aiInsights}" class="sapUiResponsiveMargin" width="auto">
+            <VBox class="sapUiSmallMargin">
+              <List id="insightsList" items="{insights>/}" noDataText="No insights available yet.">
+                <StandardListItem
+                  icon="sap-icon://ai"
+                  title="{insights>text}"
+                  wrapping="true"/>
+              </List>
+            </VBox>
+          </Panel>
+
+        </f:items>
+      </f:GridContainer>
+
+    </content>
+  </Page>
+</mvc:View>

@@ -1,0 +1,11 @@
+{
+  "name": "ai-procurement-copilot",
+  "version": "1.0.0",
+  "description": "AI Procurement Copilot - Intelligent Purchase & Vendor Management. A freestyle SAP UI5 application with explainable AI vendor recommendation, quotation summarization, procurement chat assistant, spend insights, risk scoring, and invoice fraud detection.",
+  "scripts": {
+    "test": "node test/AIService.test.js && node test/ProcurementService.test.js"
+  },
+  "keywords": ["sap-ui5", "sap-fiori", "freestyle", "ai", "procurement", "vendor-management", "javascript"],
+  "author": "",
+  "license": "MIT"
+}

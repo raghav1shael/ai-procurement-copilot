@@ -1,0 +1,33 @@
+<mvc:View
+  controllerName="ai.procurement.copilot.controller.App"
+  xmlns:mvc="sap.ui.core.mvc"
+  xmlns="sap.m"
+  xmlns:tnt="sap.tnt"
+  displayBlock="true"
+  height="100%">
+  <tnt:ToolPage id="toolPage">
+    <tnt:header>
+      <tnt:ToolHeader>
+        <Button icon="sap-icon://menu2" press="onSideNavToggle" type="Transparent"/>
+        <Title text="AI Procurement Copilot" level="H3" titleStyle="H4" class="sapUiTinyMarginBegin"/>
+        <ToolbarSpacer/>
+        <Avatar initials="RS" displaySize="XS" class="sapUiTinyMarginEnd"/>
+      </tnt:ToolHeader>
+    </tnt:header>
+    <tnt:sideContent>
+      <tnt:SideNavigation id="sideNav" itemSelect="onNavItemSelect">
+        <tnt:NavigationList>
+          <tnt:NavigationListItem key="dashboard" text="Dashboard" icon="sap-icon://home"/>
+          <tnt:NavigationListItem key="purchaseRequestList" text="Purchase Requests" icon="sap-icon://cart"/>
+          <tnt:NavigationListItem key="vendorList" text="Vendors" icon="sap-icon://supplier"/>
+          <tnt:NavigationListItem key="quotationComparison" text="Quotations" icon="sap-icon://compare"/>
+          <tnt:NavigationListItem key="aiAssistant" text="AI Assistant" icon="sap-icon://discussion-2"/>
+          <tnt:NavigationListItem key="analytics" text="Analytics" icon="sap-icon://business-objects-experience"/>
+        </tnt:NavigationList>
+      </tnt:SideNavigation>
+    </tnt:sideContent>
+    <tnt:mainContents>
+      <NavContainer id="app"/>
+    </tnt:mainContents>
+  </tnt:ToolPage>
+</mvc:View>
